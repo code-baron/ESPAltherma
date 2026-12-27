@@ -8,7 +8,9 @@
 #error "ESPAltherma 2 runs on the ESP32 family. For the ESP8266, use ESPAltherma 1.x (main branch)."
 #endif
 
-#if defined(ARDUINO_M5Stick_S3)
+#if defined(WAVESHARE_S3_W5500)
+#define BOARD_NAME "waveshare-s3-w5500"
+#elif defined(ARDUINO_M5Stick_S3)
 #define BOARD_NAME "m5sticks3"
 #elif defined(ARDUINO_M5Stick_C_Plus2)
 #define BOARD_NAME "m5stickcplus2"
@@ -68,7 +70,10 @@
 // Wired Ethernet: build with -D HAS_ETHERNET. The PHY settings (ETH_PHY_TYPE, ETH_PHY_ADDR, ETH_PHY_POWER,
 // ETH_PHY_MDC, ETH_PHY_MDIO, ETH_CLK_MODE) come from the board variant (WT32-ETH01, Olimex ESP32-PoE) or from
 // build flags, eg. for an IP101 PHY: -D ETH_PHY_TYPE=ETH_PHY_IP101 -D ETH_PHY_ADDR=1 -D ETH_PHY_POWER=5
-#if defined(HAS_ETHERNET) && (defined(CONFIG_IDF_TARGET_ESP32C3) || defined(CONFIG_IDF_TARGET_ESP32C6) || defined(CONFIG_IDF_TARGET_ESP32S3))
+#if defined(WAVESHARE_S3_W5500) && !defined(CONFIG_IDF_TARGET_ESP32S3)
+#error "Waveshare W5500 profile requires ESP32-S3"
+#endif
+#if defined(HAS_ETHERNET) && !defined(WAVESHARE_S3_W5500) && (defined(CONFIG_IDF_TARGET_ESP32C3) || defined(CONFIG_IDF_TARGET_ESP32C6) || defined(CONFIG_IDF_TARGET_ESP32S3))
 #error "HAS_ETHERNET: wired Ethernet (RMII PHY) needs a classic ESP32"
 #endif
 

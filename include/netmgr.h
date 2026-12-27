@@ -15,6 +15,9 @@
 #include <ESPmDNS.h>
 #ifdef HAS_ETHERNET
 #include <ETH.h>
+#ifdef WAVESHARE_S3_W5500
+#include "waveshare_eth.h"
+#endif
 #endif
 #include <esp_ota_ops.h>
 #include "netpolicy.h"
@@ -293,7 +296,11 @@ void netBegin()
   WiFi.setScanMethod(WIFI_ALL_CHANNEL_SCAN);
   netPolicy.begin(millis());
 #ifdef HAS_ETHERNET
+#ifdef WAVESHARE_S3_W5500
+  if (!beginWaveshareEthernet())
+#else
   if (!ETH.begin())
+#endif
   {
     mqttSerial.println("Ethernet: no PHY found");
   }

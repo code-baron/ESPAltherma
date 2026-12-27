@@ -110,6 +110,9 @@ The RX and TX pins of each board:
 | M5Stack Atom Lite | G26 (Grove) | G32 (Grove) |
 | WT32-ETH01 | GPIO 5 (RXD) | GPIO 17 (TXD) |
 | Olimex ESP32-PoE | GPIO 36 (UEXT) | GPIO 4 (UEXT) |
+| Waveshare ESP32-S3-POE-ETH (experimental) | GPIO 16 | GPIO 17 |
+
+For the [Waveshare ESP32-S3-POE-ETH](https://docs.waveshare.com/ESP32-S3-ETH) (SKU 28771), build locally with `pio run -e web-waveshare-s3`. This profile uses Arduino core 3 and the W5500 over SPI. Reserve GPIOs 9 through 14 for Ethernet. Leave X10A pin 1 disconnected when powering the board via PoE. Use this same profile for updates. The generic S3 image has no wired Ethernet support.
 
 The Olimex ESP32-PoE takes its power from its Ethernet cable or USB, and its UEXT connector has no 5V pin: leave the 5V pin of the X10A unconnected, and connect the GND.
 
