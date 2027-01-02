@@ -4,6 +4,8 @@ Stand 29.12.2026 · Fork code-baron/ESPAltherma · Basis feature/waveshare-s3-w5
 
 ## Hier weiterarbeiten
 
+Für Arbeiten am [Relaismodul an J3](hardware/RELAIS.md) zuerst die beiden Planstände abgleichen. J3 ist für zwei Signale reserviert. Modulmaße und Treiber sind noch offen. Die Relais bleiben deaktiviert.
+
 1. [Bauplan](hardware/HAT/ESPAltherma-HAT.pdf) auf Seite 5 in Originalgröße ausdrucken und 50-mm-Strecke prüfen. Vor dem Zuschnitt Modulbreite, Reihenabstand, JST-Serie, seitlichen Überstand und Zugang zu GPIO38, PoE und Antennenkabel am echten Aufbau prüfen.
 2. [KiCad-Layout](hardware/HAT/ESPAltherma-HAT.kicad_pcb) anpassen. [Montagehinweise](hardware/HAT/README.md) und [Drahtliste](hardware/HAT/Drahtliste.csv) gehören dazu. Eigenständiges Layout ohne Schaltplandatei. Ein Schaltplan und das spätere Gehäuse sind noch offen.
 3. Galvanisch getrennte UART und Versorgungserkennung zunächst auf dem Tisch prüfen. Danach X10A auslesen und Messwerte nach einer echten Abschaltung verifizieren. Erst dann EVU-Funktionen im Betrieb erproben.
