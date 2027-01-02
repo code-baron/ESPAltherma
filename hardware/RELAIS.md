@@ -2,7 +2,24 @@
 
 **Stand 02.01.2027 · ESPAltherma 2 · Waveshare ESP32-S3-POE-ETH ohne Kamera**
 
-J3 ist für zwei Steuereingänge einer externen Relaisplatine reserviert. Der HAT enthält keinen Relaistreiber. Im vorliegenden Aufbau bleibt J3 frei, die Firmware bleibt im Lesebetrieb. Hersteller, Bestellnummer und Abmessungen der Relaisplatine sind bislang nicht belegt.
+J3 ist für zwei Steuereingänge einer externen Relaisplatine reserviert. Der HAT enthält keinen Relaistreiber. Im vorliegenden Aufbau bleibt J3 frei, die Firmware bleibt im Lesebetrieb. Für die Planung verwenden wir das **schwarze AZ-Delivery 2-Relais-Modul mit gelbem Jumper** aus dem vorhandenen Bestand. Die Zuordnung beruht auf dem Foto und dem danebenliegenden Verpackungsetikett. Das rote Doppelmodul mit 12-V-Aufdruck und das blaue Vierfachmodul sind andere Varianten.
+
+## Identifikation für CAD und Elektrik
+
+![Vorhandenes Doppelmodul von oben mit den Schraubklemmen oben](images/relais-2-kanal.jpg)
+
+| Merkmal | Befund und Verwendung |
+| --- | --- |
+| Ansicht | Bauteilseite, sechs Schraubanschlüsse oben, Stiftleisten unten. Vier Eckbohrungen. Foto ohne Maßstab. |
+| Platine | Aufdruck `2 Relay Module`, zwei blaue Relais, zwei Optokoppler mit 817-Aufdruck. Die Platinenrevision ist offen. |
+| Steuerleiste unten rechts | Von links nach rechts **GND, IN1, IN2, VCC**. Das entspricht der Signalreihenfolge J3.1 bis J3.4. Nur die Signalnamen sind zugeordnet. Kabel und Treiber vor Anschluss prüfen. |
+| Versorgung unten links | Von links nach rechts **JD-VCC, VCC, GND**. Der gelbe Jumper verbindet auf dem Foto JD-VCC und VCC. Damit hängen Spulen- und Eingangsversorgung zusammen. |
+| Kontaktseite | Zwei Dreiergruppen. COM, NC und NO pro Kanal vor Verwendung am spannungsfreien Modul identifizieren. Die Klemmen bleiben zunächst frei. |
+| Produktfamilie | AZ-Delivery führt die passende Bauart mit **5 V und Low-Level-Trigger**. Die Spulenspannung ist auf dem Foto nicht ablesbar. Nennspannung und Schaltverhalten am Exemplar bestätigen. |
+
+**Kein direkter Anschluss an die ESP32-Pins freigegeben.** Ein aktiver LOW-Eingang am Modul legt den aktiven GPIO-Pegel noch nicht fest. Eine Treiberstufe kann das Signal invertieren. Bei gestecktem Jumper vorab prüfen, ob die Eingänge im offenen Zustand auf 5 V liegen. Für die Treiberwahl den benötigten Senkstrom, sicheres Abschalten und den Zustand bei ausgeschaltetem ESP, Boot und Reset ermitteln. Die Optokoppler auf dem Relaismodul ersetzen keine Prüfung der Pegel.
+
+Für einen parametrischen Gehäuseentwurf die Sicht des Fotos verwenden. Ursprung an der linken oberen Platinenecke, X nach rechts, Y nach unten, Höhenbezug auf der Oberseite der Leiterplatte. Das rechte Relais ragt im Foto über den Platinenrand hinaus. Bauteilüberstand und Platz für die gesteckten Leitungen gesondert erfassen. Unbekannte Maße offen lassen und keine Bohrkoordinaten aus dem perspektivischen Bild ableiten.
 
 ## Anschluss am HAT
 
@@ -25,7 +42,7 @@ Die Tabelle beschreibt **J3 am HAT**. Am späteren Modul können die Kontakte an
 
 ## Fehlende Moduldaten
 
-Für eine eindeutige Zuordnung Hersteller, Artikelnummer und Platinenrevision oder ein beschriftetes Foto von Vorder- und Rückseite ergänzen. Ein Aufdruck auf dem Relaisgehäuse allein beschreibt die Treiberschaltung und das Lochbild der Platine nicht.
+Artikelnummer, Revision und seitlichen Spulenaufdruck am konkreten Exemplar dokumentieren. Eine mechanische Freigabe steht aus.
 
 | Für den nächsten Entwurf | Am ausgewählten Modul zu erfassen |
 | --- | --- |
@@ -36,6 +53,9 @@ Für eine eindeutige Zuordnung Hersteller, Artikelnummer und Platinenrevision od
 | Funktion | Kanalzuordnung und Ruhezustand der Kontakte separat bestätigen |
 
 ## Quellen
+
+- Eigenes [Modulfoto](images/relais-2-kanal.jpg), Ausschnitt der Aufnahme vom 27.12.2026. Beschriftung der Leisten und Jumperstellung direkt am Foto abgelesen.
+- [AZ-Delivery 2-Relais-Modul mit Optokoppler](https://www.az-delivery.de/products/2-relais-modul) als Referenz für Spannung und Trigger der Produktfamilie. Die konkrete Revision wurde nicht verifiziert.
 
 - [Projektübergabe](../PROJECT_CONTEXT.md), [Montagehinweise](HAT/README.md) und [Entwurfsstand der J3-Signale](../doc/evu-prototype.md#current-hat-wiring-supersedes-earlier-connector-drafts).
 - Lokaler Montageplan vom 29.12.2026, abgeglichen anhand der vier J3-Pads und der zugehörigen Einträge in der lokalen Drahtliste. Die Positionsangaben beziehen sich auf den HAT.
